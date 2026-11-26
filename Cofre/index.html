@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cofre Secreto</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <span class="subtitulo">MISSÃO ESPECIAL</span>
+            <h1>🔐 Cofre Secreto</h1>
+
+            <p>
+                Descubra a senha e desbloqueie o cofre!
+                Ela está entre 1 e 50.
+            </p>
+        </header>
+
+        <section class="cofre-area">
+
+            <img
+                src="img/cofre fechado.png"
+                id="imagemCofre"
+                alt="Cofre fechado"
+            >
+
+            <span class="status" id="statusCofre">
+                COFRE BLOQUEADO
+            </span>
+
+        </section>
+
+        <section class="area-jogo">
+
+            <form id="formulario">
+
+                <label for="senha">DIGITE A SENHA NUMÉRICA</label>
+
+                <input
+                    type="number"
+                    id="senha"
+                    min="1"
+                    max="50"
+                    step="1"
+                    placeholder="Ex: 25"
+                    required
+                >
+
+                <button type="submit" id="botaoTentar">
+                    DESBLOQUEAR COFRE
+                </button>
+
+            </form>
+
+            <p id="mensagem" aria-live="polite">
+                Aguardando sua tentativa...
+            </p>
+
+            <div class="informacoes">
+
+                <div class="info">
+                    <span>TENTATIVAS</span>
+                    <strong id="contador">0 / 7</strong>
+                </div>
+
+                <div class="info">
+                    <span>RESTANTES</span>
+                    <strong id="restantes">7</strong>
+                </div>
+
+            </div>
+
+            <p id="alerta" aria-live="polite"></p>
+
+            <button
+                type="button"
+                id="botaoReiniciar"
+                onclick="reiniciarJogo()"
+            >
+                ↻ Reiniciar jogo
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- TELA SUSPENSA -->
+
+    <div id="overview" hidden>
+
+        <div class="caixa-suspensa">
+
+            <span class="icone-final" id="iconeFinal">🔓</span>
+
+            <h2 id="tituloFinal">Cofre desbloqueado!</h2>
+            <img
+                src="img/cofre aberto.png"
+                id="imagemCofre"
+                alt="Cofre aberto"
+            >
+
+            <p id="mensagemFinal"></p>
+
+            <button onclick="reiniciarJogo()">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
